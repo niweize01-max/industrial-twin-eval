@@ -1,0 +1,110 @@
+[
+  {
+    "id": "brew-line-clean-01",
+    "domain": "craft_brewing",
+    "min_clearance_m": 0.6,
+    "units": [
+      {
+        "id": "MT-01",
+        "category": "static_vessel",
+        "role": "source",
+        "pos": {"x": 0, "y": 0, "z": 3.0},
+        "size": {"x": 2.4, "y": 2.4, "z": 3.0},
+        "outlet_z": 3.2,
+        "telemetry": ["temp_c", "level_pct"]
+      },
+      {
+        "id": "BK-01",
+        "category": "static_vessel",
+        "role": "interior",
+        "pos": {"x": 4.0, "y": 0, "z": 0.0},
+        "size": {"x": 2.6, "y": 2.6, "z": 3.2},
+        "inlet_z": 2.4,
+        "outlet_z": 1.2,
+        "accepted_phases": ["liquid"],
+        "telemetry": ["temp_c", "level_pct"]
+      },
+      {
+        "id": "FV-01",
+        "category": "static_vessel",
+        "role": "sink",
+        "pos": {"x": 8.2, "y": 0, "z": 0.0},
+        "size": {"x": 2.2, "y": 2.2, "z": 4.0},
+        "inlet_z": 0.8,
+        "accepted_phases": ["liquid"],
+        "telemetry": ["temp_c", "pressure_bar"]
+      }
+    ],
+    "edges": [
+      {"from": "MT-01", "to": "BK-01", "phase": "liquid", "flow_mode": "gravity", "mass_kg_h": 1200},
+      {"from": "BK-01", "to": "FV-01", "phase": "liquid", "flow_mode": "gravity", "mass_kg_h": 1200}
+    ]
+  },
+  {
+    "id": "brew-line-collision-and-head-02",
+    "domain": "craft_brewing",
+    "min_clearance_m": 0.8,
+    "units": [
+      {
+        "id": "MT-02",
+        "category": "static_vessel",
+        "role": "source",
+        "pos": {"x": 0, "y": 0, "z": 0.0},
+        "size": {"x": 2.5, "y": 2.5, "z": 3.0},
+        "outlet_z": 1.0,
+        "telemetry": ["temp_c", "vibration_mm_s"]
+      },
+      {
+        "id": "BK-02",
+        "category": "static_vessel",
+        "role": "interior",
+        "pos": {"x": 2.2, "y": 0, "z": 0.0},
+        "size": {"x": 2.5, "y": 2.5, "z": 3.0},
+        "inlet_z": 2.1,
+        "outlet_z": 0.5,
+        "accepted_phases": ["liquid"],
+        "telemetry": ["temp_c"]
+      }
+    ],
+    "edges": [
+      {"from": "MT-02", "to": "BK-02", "phase": "liquid", "flow_mode": "gravity", "mass_kg_h": 1000}
+    ]
+  },
+  {
+    "id": "forging-line-balance-phase-03",
+    "domain": "metal_forging",
+    "min_clearance_m": 0.5,
+    "units": [
+      {
+        "id": "FURN-01",
+        "category": "furnace",
+        "role": "source",
+        "pos": {"x": 0, "y": 0, "z": 0.0},
+        "size": {"x": 3.0, "y": 2.0, "z": 2.4},
+        "telemetry": ["temp_c"]
+      },
+      {
+        "id": "PRESS-1600T",
+        "category": "press",
+        "role": "interior",
+        "pos": {"x": 5.0, "y": 0, "z": 0.0},
+        "size": {"x": 3.2, "y": 2.8, "z": 4.2},
+        "accepted_phases": ["solid_billet"],
+        "telemetry": ["force_kn", "stroke_mm"]
+      },
+      {
+        "id": "QUENCH-01",
+        "category": "static_vessel",
+        "role": "sink",
+        "pos": {"x": 10.0, "y": 0, "z": 0.0},
+        "size": {"x": 2.4, "y": 2.4, "z": 1.8},
+        "accepted_phases": ["solid_billet"],
+        "telemetry": ["temp_c"]
+      }
+    ],
+    "edges": [
+      {"from": "FURN-01", "to": "PRESS-1600T", "phase": "liquid", "flow_mode": "conveyor", "mass_kg_h": 800},
+      {"from": "PRESS-1600T", "to": "QUENCH-01", "phase": "solid_billet", "flow_mode": "conveyor", "mass_kg_h": 650}
+    ]
+  }
+]
